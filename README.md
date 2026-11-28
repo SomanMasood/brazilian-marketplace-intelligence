@@ -1,115 +1,117 @@
 # Brazilian Marketplace Intelligence
 
-An end-to-end data analytics project exploring sales performance, customer behaviour, product trends, delivery operations, and customer satisfaction in the Brazilian e-commerce marketplace.
+**End-to-end e-commerce analytics on the Olist marketplace dataset: Python → PostgreSQL → SQL → Power BI.**
 
-## Project Overview
+I analysed 112,650 order items across nine relational tables to answer five business questions: how the marketplace sells, who buys again, which categories carry revenue, where deliveries fail, and what late delivery does to customer satisfaction.
 
-This project analyzes the Brazilian E-Commerce Public Dataset by Olist to understand how a multi-seller online marketplace performs across different business dimensions.
+![Executive Overview](dashboard/screenshots/executive_overview.png)
 
-Using Python, PostgreSQL, SQL, and Power BI, the project transforms raw transactional data into structured analytical datasets, investigates business performance, and communicates findings through an interactive dashboard.
+## Headline Findings
 
-The analysis focuses on identifying sales patterns, understanding customer purchasing behaviour, evaluating product category performance, examining delivery efficiency, and investigating the relationship between delivery experience and customer reviews.
+| Area | Finding |
+|---|---|
+| **Revenue** | R$13.59M item-price revenue across 112,650 order items; average order value of R$137.75 |
+| **Repeat purchasing** | Only **3.05%** of customers with item-linked orders bought more than once |
+| **Delivery** | **8.11%** of delivered orders arrived late; the Northeast's late rate (**14.33%**) is about twice the South's (**7.05%**) |
+| **Satisfaction** | Late orders averaged a review score of **2.57** versus **4.29** for on-time or early orders |
 
-## Business Objectives
+## Business Questions
 
-- Analyze overall sales performance, revenue trends, and average order value.
-- Understand customer purchasing frequency and repeat-purchase behaviour.
-- Identify high-performing product categories and revenue concentration.
-- Evaluate delivery performance and regional differences.
-- Investigate how delivery delays relate to customer review scores.
-- Translate analytical findings into actionable business insights.
+1. How are sales, revenue and average order value trending?
+2. How often do customers come back and buy again?
+3. Which product categories drive revenue, and how concentrated is it?
+4. How reliable is delivery, and how does it differ by region?
+5. How do delivery delays relate to customer review scores?
 
-## Technology Stack
+## Findings and Recommended Actions
+
+The recommendations below are hypotheses that follow from the data. They would need testing before anyone acts on them, and the review-score link is an association, not proven causation.
+
+| # | Finding | What it suggests |
+|---|---|---|
+| 1 | Only 3.05% of customers bought again, so the marketplace is overwhelmingly one-time buyers | Test post-purchase re-engagement (follow-up offers, timing of review and repeat-purchase prompts) and track repeat-purchase rate as a KPI |
+| 2 | Northeast late-delivery rate is 14.33% vs 7.05% in the South | Review seller-to-customer routes and carrier performance for the Northeast, and set more realistic delivery estimates there |
+| 3 | Late orders score about 1.7 points lower on reviews (2.57 vs 4.29) | Treat delivery time as a satisfaction lever, for example with proactive updates on orders at risk of being late |
+| 4 | The top five categories make up 39.74% of category revenue | Protect supply and service quality in leading categories, and check whether mid-tier categories have room to grow |
+| 5 | Freight (R$2.25M) is roughly 16.6% of item-price revenue (R$13.59M) | Look at freight-to-revenue by category (shown on the dashboard) to find categories where shipping cost may suppress demand |
+
+## Dashboard
+
+A four-page Power BI dashboard summarises the analysis. The screenshots below show each page, and the `.pbix` file is in [`dashboard/`](dashboard/). Opening it requires Power BI Desktop.
+
+### 1. Executive Overview
+Revenue, orders, average order value, freight, and monthly sales trends.
+
+![Executive Overview](dashboard/screenshots/executive_overview.png)
+
+### 2. Sales & Customer Analytics
+Sales patterns, order frequency, and repeat-customer activity.
+
+![Sales & Customer Analytics](dashboard/screenshots/sales_customer_analytics.png)
+
+### 3. Product & Category Performance
+Category revenue, sales contribution, pricing, and freight-to-revenue ratios.
+
+![Product & Category Performance](dashboard/screenshots/product_category_performance.png)
+
+### 4. Delivery & Customer Experience
+Late-delivery patterns, regional differences, and how delays relate to review scores.
+
+![Delivery & Customer Experience](dashboard/screenshots/delivery_customer_experience.png)
+
+## Metric Definitions
+
+<!-- VERIFY these definitions against your SQL before publishing. -->
+
+| Metric | Definition |
+|---|---|
+| Item-price revenue | Sum of item prices across order items, excluding freight |
+| Average order value (AOV) | Item-price revenue divided by number of orders |
+| Repeat customer | A customer with item-linked orders who placed more than one order |
+| Late delivery | A delivered order whose delivery date was after its estimated delivery date |
+| Category revenue share | A category's item-price revenue as a share of total category revenue |
+
+## Tech Stack
 
 | Tool | Purpose |
 |---|---|
-| Python | Data cleaning, preprocessing, and analysis |
-| Pandas & NumPy | Data manipulation and numerical analysis |
-| Matplotlib & Seaborn | Exploratory data visualization |
-| Jupyter Notebook | Dataset auditing and exploration |
-| PostgreSQL | Relational data storage and querying |
-| SQL | Business analysis and analytical queries |
-| Power BI | Interactive dashboards and business reporting |
-| Git & GitHub | Version control and project documentation |
+| Python (Pandas, NumPy) | Dataset auditing, cleaning and loading |
+| Matplotlib & Seaborn | Exploratory visualisation in the audit notebook |
+| PostgreSQL | Relational storage and analytical querying |
+| SQL | Business analysis: joins, CTEs, aggregations, window functions |
+| Power BI | Dashboard and reporting layer |
 
-## Project Architecture
+## Workflow
 
-The project follows a structured analytics workflow:
+1. **Acquire** the raw Olist dataset from Kaggle.
+2. **Audit** dimensions, data types, missing values, duplicates, and key relationships.
+3. **Clean** and validate the tables, including checking for invalid timestamp sequences.
+4. **Load** the cleaned tables into PostgreSQL.
+5. **Analyse** with SQL across sales, customers, products, delivery, geography, sellers, and reviews.
+6. **Visualise** the results in Power BI.
+7. **Interpret** the results into findings and recommended actions (see above).
 
-1. **Data Acquisition:** Obtain the raw Brazilian e-commerce dataset.
-2. **Data Auditing:** Inspect data dimensions, data types, missing values, duplicates, and relationships.
-3. **Data Cleaning:** Prepare and validate the datasets for analysis.
-4. **Database Integration:** Load the cleaned datasets into PostgreSQL.
-5. **SQL Analysis:** Perform business-focused analysis across sales, customers, products, delivery, geography, sellers, and reviews.
-6. **Data Visualization:** Develop interactive Power BI dashboards to communicate findings.
-7. **Business Interpretation:** Translate analytical results into meaningful observations and recommendations.
+## SQL Analysis
 
-## Repository Structure
+Nine scripts in [`sql/`](sql/) cover the schema and the analysis, using aggregations, joins, common table expressions (CTEs), window functions, date calculations, and conditional logic.
 
-```text
-marketplace-intel/
-│
-├── dashboard/
-│   ├── Brazilian_Marketplace_Intelligence.pbix
-│   └── screenshots/
-│       ├── executive_overview.png
-│       ├── sales_customer_analytics.png
-│       ├── product_category_performance.png
-│       └── delivery_customer_experience.png
-│
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── notebooks/
-│   └── 01_dataset_audit.ipynb
-│
-├── sql/
-│   ├── 01_create_tables.sql
-│   ├── 02_sales_analysis.sql
-│   ├── 03_customer_analysis.sql
-│   ├── 04_product_analysis.sql
-│   ├── 05_delivery_analysis.sql
-│   ├── 06_geographic_analysis.sql
-│   ├── 07_seller_analysis.sql
-│   ├── 08_review_analysis.sql
-│   └── 09_product_review_analysis.sql
-│
-├── src/
-│   ├── __init__.py
-│   ├── db_connection.py
-│   └── load_data.py
-│
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-### Directory Description
-
-- `dashboard/`: Contains the Power BI dashboard.
-- `data/raw/`: Stores the original dataset files.
-- `data/processed/`: Stores cleaned datasets and analytical outputs.
-- `notebooks/`: Contains the Jupyter notebook for dataset auditing and exploration.
-- `sql/`: Contains database schema definitions and analytical SQL queries.
-- `src/`: Contains Python scripts for database connectivity and data loading.
-- `.env.example`: Provides a template for database configuration.
-- `requirements.txt`: Lists the Python dependencies required by the project.
+| Script | What it covers |
+|---|---|
+| `01_create_tables.sql` | Relational schema for the nine tables |
+| `02_sales_analysis.sql` | Revenue, average order value, freight, monthly sales and growth trends |
+| `03_customer_analysis.sql` | Purchase frequency, repeat purchases, and customer activity |
+| `04_product_analysis.sql` | Category performance, revenue contribution, pricing, and product trends |
+| `05_delivery_analysis.sql` | Delivery times, late deliveries, delay severity, and operational performance |
+| `06_geographic_analysis.sql` | Geographic coverage, regional performance, and estimated seller-to-customer distances |
+| `07_seller_analysis.sql` | Seller performance and delivery-related patterns |
+| `08_review_analysis.sql` | Review scores and their relationship with delivery performance |
+| `09_product_review_analysis.sql` | Category-level satisfaction and review patterns |
 
 ## Dataset
 
-This project uses the **Brazilian E-Commerce Public Dataset by Olist**, available on Kaggle.
+This project uses the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle: anonymised commercial transactions from a Brazilian online marketplace, 2016–2018.
 
-**Dataset source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
-
-The dataset contains anonymized commercial transactions from a Brazilian online marketplace, covering orders, customers, sellers, products, payments, reviews, and geographic information.
-
-### Dataset Tables
-
-The project works with the following nine datasets:
-
-| Dataset | Description |
+| Table | Description |
 |---|---|
 | Customers | Customer identifiers and location details |
 | Orders | Order status and purchase/delivery timestamps |
@@ -117,152 +119,54 @@ The project works with the following nine datasets:
 | Products | Product attributes and categories |
 | Sellers | Seller identifiers and location details |
 | Payments | Payment methods, installments, and values |
-| Reviews | Customer review scores and written feedback |
-| Geolocation | ZIP-code-level geographic coordinates |
-| Category Translation | Portuguese-to-English product category mapping |
+| Reviews | Review scores and written feedback |
+| Geolocation | ZIP-code-level coordinates |
+| Category Translation | Portuguese-to-English category mapping |
 
-### Data Preparation
+The raw files are not included because of their size. The nine cleaned CSVs needed to load the database are in `data/processed/`. Please check the dataset's licence terms on Kaggle before reusing the data.
 
-The raw datasets were audited and cleaned using Python and Pandas before being loaded into PostgreSQL.
+## Repository Structure
 
-Data preparation included:
+```text
+brazilian-marketplace-intelligence/
+├── dashboard/
+│   ├── Brazilian_Marketplace_Intelligence.pbix
+│   └── screenshots/              # one image per dashboard page
+├── data/
+│   ├── raw/                      # original Olist files (not tracked; download from Kaggle)
+│   └── processed/                # nine cleaned CSVs used for loading
+├── notebooks/
+│   └── 01_dataset_audit.ipynb    # audit and cleaning workflow
+├── sql/                          # 01_create_tables.sql … 09_product_review_analysis.sql
+├── src/
+│   ├── db_connection.py          # PostgreSQL connection helper
+│   └── load_data.py              # loads processed CSVs into PostgreSQL
+├── .env.example                  # database configuration template
+├── requirements.txt
+└── README.md
+```
 
-- Inspecting data types and dataset dimensions.
-- Checking missing values and duplicate records.
-- Validating primary and foreign key relationships.
-- Examining timestamp consistency.
-- Identifying invalid timestamp sequences.
-- Preparing cleaned datasets for relational database analysis.
+## Reproduce It
 
-The original dataset is not included in this repository because of its size. Refer to the dataset source above to download it.
-
-## SQL Analysis
-
-PostgreSQL was used to perform structured business analysis across multiple dimensions of the marketplace.
-
-The SQL scripts cover the following areas:
-
-| Script | Analysis |
-|---|---|
-| `01_create_tables.sql` | Creates the relational database tables and defines their structure. |
-| `02_sales_analysis.sql` | Examines revenue, average order value, freight, monthly sales, and growth trends. |
-| `03_customer_analysis.sql` | Analyzes customer purchasing frequency, repeat purchases, and customer activity. |
-| `04_product_analysis.sql` | Evaluates category performance, revenue contribution, pricing, and product trends. |
-| `05_delivery_analysis.sql` | Investigates delivery times, late deliveries, delay severity, and operational performance. |
-| `06_geographic_analysis.sql` | Explores geographic coverage, regional performance, and estimated seller-to-customer distances. |
-| `07_seller_analysis.sql` | Examines seller performance and delivery-related patterns. |
-| `08_review_analysis.sql` | Analyzes customer review scores and their relationship with delivery performance. |
-| `09_product_review_analysis.sql` | Investigates product-category satisfaction and review patterns. |
-
-The analysis uses SQL aggregations, joins, common table expressions (CTEs), window functions, date calculations, and conditional logic to derive business insights.
-
-## Power BI Dashboard
-
-The interactive Power BI dashboard presents key marketplace findings across four analytical sections.
-
-### 1. Executive Overview
-
-Provides a high-level view of marketplace performance through key metrics, including revenue, orders, average order value, freight, and monthly sales trends.
-
-![Executive Overview](dashboard/screenshots/executive_overview.png)
-
-### 2. Sales & Customer Analytics
-
-Explores sales patterns, customer purchasing behaviour, order frequency, and repeat-customer activity.
-
-![Sales & Customer Analytics](dashboard/screenshots/sales_customer_analytics.png)
-
-### 3. Product & Category Performance
-
-Examines product category revenue, sales contribution, pricing, freight-to-revenue ratios, and category-level performance.
-
-![Product & Category Performance](dashboard/screenshots/product_category_performance.png)
-
-### 4. Delivery & Customer Experience
-
-Evaluates delivery performance, late-delivery patterns, regional differences, and the relationship between delivery delays and customer review scores.
-
-![Delivery & Customer Experience](dashboard/screenshots/delivery_customer_experience.png)
-
-## Key Business Findings
-
-The analysis revealed several insights into marketplace performance, customer behaviour, and delivery operations.
-
-### Sales Performance
-- Total item-price revenue reached approximately **R$13.59 million** across 112,650 order items.
-- Average order value (AOV) was approximately **R$137.75**.
-- Freight charges totalled approximately **R$2.25 million**, representing a significant additional component of customer order costs.
-
-### Customer Behaviour
-- Only **3.05% of customers** with item-linked orders made repeat purchases.
-- The marketplace showed a strong concentration of one-time customers, highlighting an opportunity to improve customer retention.
-
-### Product & Category Performance
-- The top five product categories accounted for approximately **39.74% of category revenue**, indicating a concentration of sales among leading categories.
-
-### Delivery Performance
-- Approximately **8.11% of delivered orders** were classified as late.
-- The Northeast region recorded a late-delivery rate of **14.33%**, compared with **7.05%** in the South.
-
-### Delivery & Customer Satisfaction
-- Orders delivered on time or early received an average review score of **4.29**.
-- Late orders received an average review score of **2.57**.
-- The difference highlights a strong association between delivery delays and lower customer satisfaction.
-
-These findings help identify opportunities to improve customer retention, monitor regional delivery performance, and strengthen the overall customer experience.
-
-## Setup & Installation
-
-Follow these steps to set up the project locally.
-
-### 1. Clone the Repository
+**Prerequisites:** Python 3, a local PostgreSQL server, and Power BI Desktop (only to open the dashboard).
 
 ```bash
+# 1. Clone and enter the project
 git clone https://github.com/SomanMasood/brazilian-marketplace-intelligence.git
-cd marketplace-intel
-```
+cd brazilian-marketplace-intelligence
 
-### 2. Create a Virtual Environment
-
-```bash
+# 2. Create and activate a virtual environment
 python -m venv .venv
-```
+.\.venv\Scripts\Activate.ps1        # Windows (PowerShell)
+# source .venv/bin/activate         # Linux / macOS
 
-Activate the environment:
-
-**Windows (PowerShell):**
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-**Linux / macOS:**
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
+# 3. Install dependencies
 pip install -r requirements.txt
 ```
 
-### 4. Prepare the Dataset
+**4. Create the database** named `marketplace_intel` in PostgreSQL.
 
-The nine cleaned CSV files required for database loading are included in `data/processed/`.
-
-If you want to reproduce the data-cleaning process, download the original [Olist dataset from Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), place the files in `data/raw/`, and run `notebooks/01_dataset_audit.ipynb`.
-
-The notebook contains the data auditing and preparation workflow.
-
-### 5. Configure the Database
-
-Create a PostgreSQL database named:
-
-```text
-marketplace_intel
-```
-
-Copy `.env.example` to `.env` and update the database credentials:
+**5. Configure credentials.** Copy `.env.example` to `.env` and update it:
 
 ```env
 DB_HOST=127.0.0.1
@@ -272,50 +176,41 @@ DB_USER=postgres
 DB_PASSWORD=your_local_password
 ```
 
-### 6. Create Database Tables
+**6. Create the tables** by running `sql/01_create_tables.sql` in PostgreSQL or a database client.
 
-Execute the database schema script:
-
-```text
-sql/01_create_tables.sql
-```
-
-This creates the tables required to store the cleaned datasets.
-
-### 7. Load the Data
-
-From the project root, execute:
+**7. Load the data** from the project root:
 
 ```bash
 python -m src.load_data
 ```
 
-This loads the processed CSV files into their corresponding PostgreSQL tables.
+**8. Run the analysis** scripts `02` to `09` in `sql/`, then open the `.pbix` file in `dashboard/`.
 
-### 8. Run the Analysis
+To reproduce the cleaning step, download the original files from Kaggle into `data/raw/` and run `notebooks/01_dataset_audit.ipynb`.
 
-Execute the SQL scripts in the `sql/` directory using PostgreSQL or a database client.
+## Limitations
 
-Open the Power BI file in the `dashboard/` directory to explore the interactive dashboard.
+- **Historical data:** the dataset covers 2016–2018 and may not reflect current e-commerce behaviour.
+- **Incomplete final month:** September 2018 is incomplete, so its low figures are not a real decline.
+- **Revenue is not profit:** item-price revenue ignores operating costs.
+- **Estimated distances:** seller-to-customer distances use ZIP-code coordinates and straight-line calculations, not road distances.
+- **Association, not causation:** the link between late delivery and low review scores is observational. Other factors, such as product quality, may also affect scores.
+- **Repeat purchasing is measured on a narrow base:** the 3.05% figure covers customers with item-linked orders only, and it describes repeat buying, not long-term retention.
 
-**Note:** The original raw datasets and additional analytical exports are excluded from version control. The nine cleaned core datasets are included in the repository to allow direct database loading. Database credentials must be configured locally using `.env`.
+## Future Improvements
 
-## Limitations & Future Improvements
+- Predictive models for delivery delays and repeat-purchase likelihood.
+- NLP on review text for deeper sentiment analysis.
+- Customer segmentation to identify distinct buying behaviours.
+- Time-series forecasting of sales and order demand.
+- A published dashboard link so findings can be explored without Power BI Desktop.
 
-### Limitations
+## Author
 
-- **Historical Dataset:** The analysis is based on Olist marketplace data from 2016–2018 and may not reflect current e-commerce behaviour.
-- **Incomplete Final Month:** September 2018 contains incomplete data and should not be interpreted as a full-month decline in marketplace activity.
-- **Revenue vs. Profitability:** Item-price revenue does not account for all operating costs, so it should not be interpreted as net profit.
-- **Delivery Distance Estimates:** Geographic distances are estimated using ZIP-code-level coordinates and straight-line calculations, rather than actual road distances.
-- **Review Analysis:** The relationship between delivery performance and customer ratings is observational and does not establish causation.
-- **Review Text Classification:** Any keyword-based classification of review comments is approximate and may not fully capture customer sentiment or context.
+**Soman Masood**, Data Analytics · SQL · Python · Power BI
 
-### Future Improvements
+[LinkedIn](https://www.linkedin.com/in/soman-masood-11634130b/) · [GitHub](https://github.com/SomanMasood) · ms.somanmasood@gmail.com
 
-- Develop predictive models for delivery delays and customer retention.
-- Apply NLP techniques for more advanced customer review and sentiment analysis.
-- Build customer segmentation models to identify distinct purchasing behaviours.
-- Explore time-series forecasting for sales and order demand.
-- Extend the dashboard with additional operational and customer-level performance metrics.
+## Acknowledgements
 
+Data: [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) via Kaggle.
