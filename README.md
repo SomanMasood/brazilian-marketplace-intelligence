@@ -131,7 +131,9 @@ This project uses the [Brazilian E-Commerce Public Dataset by Olist](https://www
 | Geolocation | ZIP-code-level coordinates |
 | Category Translation | Portuguese-to-English category mapping |
 
-The original raw files are not included. The nine prepared CSV files used to load the database are in `data/processed/`. The data belongs to Olist; please check the licence terms on the Kaggle page before reusing it.
+The original raw files are not included. The nine prepared CSV files used to load the database are in `data/processed/`.
+
+**Licence and attribution:** The original dataset was released by Olist under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The files in `data/processed/` are my cleaned and transformed versions of that data (audited, cleaned, and prepared for database loading) and are shared under the same licence. They may be used for non-commercial purposes only, with attribution to Olist and indication of changes.
 
 ## Repository Structure
 
@@ -284,4 +286,4 @@ Download the original files from Kaggle, place them in `data/raw/`, and run `not
 
 ## Acknowledgements
 
-Data: [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) via Kaggle.
+Data: [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) via Kaggle, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
