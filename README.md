@@ -1,143 +1,64 @@
 # Brazilian Marketplace Intelligence
 
-**End-to-end e-commerce analytics on the Olist marketplace dataset: Python → PostgreSQL → SQL → Power BI.**
+An end-to-end data analytics project exploring sales performance, customer behaviour, product trends, delivery operations, and customer satisfaction in the Brazilian e-commerce marketplace.
 
-I analysed 112,650 order items across nine relational tables to answer five business questions: how the marketplace performs, whether customers come back, which product categories drive revenue, where delivery falls short, and how late delivery relates to customer satisfaction.
+[![Executive Overview](https://github.com/SomanMasood/brazilian-marketplace-intelligence/raw/main/dashboard/screenshots/executive_overview.png)](https://github.com/SomanMasood/brazilian-marketplace-intelligence/blob/main/dashboard/screenshots/executive_overview.png)
 
-![Executive Overview](dashboard/screenshots/executive_overview.png)
+<!-- Walkthrough video: add the link here once recorded, e.g. [Watch the 2-minute dashboard walkthrough](YOUR_VIDEO_LINK) -->
 
 ## Headline Findings
 
-| Area | Finding |
-|---|---|
-| **Revenue** | R$13.59M item-price revenue across 112,650 order items; average order value (AOV) of R$137.75 |
-| **Repeat purchasing** | Only **3.05%** of customers with item-linked orders made more than one purchase |
-| **Category concentration** | The top five product categories contributed **39.74%** of category revenue |
-| **Delivery** | **8.11%** of delivered orders arrived late; the Northeast's late-delivery rate (**14.33%**) was about twice the South's (**7.05%**) |
-| **Customer satisfaction** | Late orders averaged a review score of **2.57**, compared with **4.29** for on-time or early orders |
-| **Freight** | R$2.25M in freight value, about **16.6%** of item-price revenue |
+- **Late deliveries hurt satisfaction:** orders delivered late averaged a review score of **2.57**, compared with **4.29** for on-time or early orders.
+- **Delivery performance varies by region:** the Northeast late-delivery rate was **14.33%**, versus **7.05%** in the South (8.11% overall).
+- **Repeat purchases are rare:** only **3.05%** of customers with item-linked orders bought more than once.
 
-## Business Questions
+Full findings, methodology, and recommendations are below.
 
-1. How are sales, revenue, and average order value performing over time?
-2. How often do customers return and buy again?
-3. Which product categories contribute most to revenue, and how concentrated is it?
-4. How reliable are deliveries, and how does performance vary by region?
-5. How are delivery delays associated with customer review scores?
+## Project Overview
 
-## Findings and Recommended Actions
+This project analyzes the Brazilian E-Commerce Public Dataset by Olist to understand how a multi-seller online marketplace performs across different business dimensions.
 
-These recommendations are hypotheses that follow from the analysis. They would need testing before anyone acts on them. The link between delivery performance and review scores is an association, not proof of causation.
+Using Python, PostgreSQL, SQL, and Power BI, the project transforms raw transactional data into structured analytical datasets, investigates business performance, and communicates findings through an interactive dashboard.
 
-| # | Finding | Potential action |
-|---|---|---|
-| 1 | Only 3.05% of customers with item-linked orders bought more than once | Test post-purchase engagement, such as follow-up offers and repeat-purchase prompts, and track repeat-purchase rate as a KPI |
-| 2 | Northeast late-delivery rate is 14.33% vs 7.05% in the South | Investigate seller-to-customer routes and carrier performance in the Northeast, and review whether delivery estimates should vary by region |
-| 3 | Late orders score about 1.7 points lower on reviews than on-time or early orders | Explore proactive communication for orders at risk of delay, and monitor whether better delivery experiences go with better reviews |
-| 4 | The top five categories account for 39.74% of category revenue | Watch inventory and service quality in leading categories, and look for growth in others |
-| 5 | Freight is about 16.6% of item-price revenue | Compare freight-to-revenue ratios across categories to find where shipping is a large share of item revenue, and check the implications for pricing and demand |
+The analysis focuses on identifying sales patterns, understanding customer purchasing behaviour, evaluating product category performance, examining delivery efficiency, and investigating the relationship between delivery experience and customer reviews.
 
-## Power BI Dashboard
+## Business Objectives
 
-A four-page Power BI dashboard presents the findings. The screenshots below preview each page, and the report file is in [`dashboard/`](dashboard/). Opening the `.pbix` requires Power BI Desktop.
-
-### 1. Executive Overview
-Revenue, order volume, average order value, freight value, and monthly sales trends.
-
-![Executive Overview](dashboard/screenshots/executive_overview.png)
-
-### 2. Sales & Customer Analytics
-Sales patterns, purchase frequency, customer activity, and repeat purchasing.
-
-![Sales & Customer Analytics](dashboard/screenshots/sales_customer_analytics.png)
-
-### 3. Product & Category Performance
-Category revenue, revenue contribution, pricing, and freight-to-revenue ratios.
-
-![Product & Category Performance](dashboard/screenshots/product_category_performance.png)
-
-### 4. Delivery & Customer Experience
-Late-delivery patterns, regional differences, and the relationship between delays and review scores.
-
-![Delivery & Customer Experience](dashboard/screenshots/delivery_customer_experience.png)
-
-## Metric Definitions
-
-<!-- VERIFY every definition below against your SQL before publishing. -->
-
-| Metric | Definition |
-|---|---|
-| Item-price revenue | Sum of item prices across order items, excluding freight |
-| Average order value (AOV) | Item-price revenue divided by the number of distinct orders containing order items |
-| Repeat customer | A customer with item-linked orders who placed more than one distinct order |
-| Repeat-customer share | Repeat customers divided by all customers with item-linked orders |
-| Late delivery | A delivered order whose actual delivery date was later than its estimated delivery date |
-| Late-delivery rate | Late delivered orders divided by all delivered orders |
-| Category revenue share | A category's item-price revenue divided by total item-price revenue across categories |
-| Freight-to-revenue ratio | Freight value divided by item-price revenue |
+- Analyze overall sales performance, revenue trends, and average order value.
+- Understand customer purchasing frequency and repeat-purchase behaviour.
+- Identify high-performing product categories and revenue concentration.
+- Evaluate delivery performance and regional differences.
+- Investigate how delivery delays relate to customer review scores.
+- Translate analytical findings into actionable business insights.
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| **Python** | Dataset auditing, cleaning, validation, and loading |
-| **Pandas & NumPy** | Data manipulation and numerical operations |
-| **Matplotlib & Seaborn** | Exploratory visualisation in the audit notebook |
-| **Jupyter Notebook** | Dataset audit and preparation workflow |
-| **PostgreSQL** | Relational data storage |
-| **Psycopg** | Python-to-PostgreSQL connection (`src/db_connection.py`) |
-| **SQL** | Analysis using joins, CTEs, aggregations, window functions, and date calculations |
-| **Power BI** | Dashboard and reporting layer |
+| Tool                 | Purpose                                       |
+|----------------------|-----------------------------------------------|
+| Python               | Data cleaning, preprocessing, and analysis    |
+| Pandas & NumPy       | Data manipulation and numerical analysis      |
+| Matplotlib & Seaborn | Exploratory data visualization                |
+| Jupyter Notebook     | Dataset auditing and exploration              |
+| PostgreSQL           | Relational data storage and querying          |
+| SQL                  | Business analysis and analytical queries      |
+| Power BI             | Interactive dashboards and business reporting |
+| Git & GitHub         | Version control and project documentation     |
 
-## Project Workflow
+## Project Architecture
 
-1. **Acquire:** obtained the Olist dataset from Kaggle.
-2. **Audit:** examined table dimensions, data types, missing values, duplicates, and key relationships.
-3. **Prepare:** cleaned and validated the tables, including checks for invalid timestamp sequences.
-4. **Load:** loaded the prepared tables into PostgreSQL with Python.
-5. **Analyse:** used SQL across sales, customers, products, delivery, geography, sellers, and reviews.
-6. **Visualise:** built a four-page Power BI dashboard.
-7. **Interpret:** turned the results into findings and potential business actions.
+The project follows a structured analytics workflow:
 
-## SQL Analysis
-
-Nine scripts in [`sql/`](sql/) cover the schema and the analysis, using joins, aggregations, common table expressions (CTEs), window functions, conditional logic, and date calculations.
-
-| Script | Analysis |
-|---|---|
-| `01_create_tables.sql` | Relational schema for the nine dataset tables |
-| `02_sales_analysis.sql` | Revenue, average order value, freight, monthly sales, and growth trends |
-| `03_customer_analysis.sql` | Purchase frequency, repeat purchases, and customer activity |
-| `04_product_analysis.sql` | Category performance, revenue contribution, pricing, and product trends |
-| `05_delivery_analysis.sql` | Delivery times, late deliveries, delay severity, and operational performance |
-| `06_geographic_analysis.sql` | Geographic coverage, regional performance, and estimated seller-to-customer distances |
-| `07_seller_analysis.sql` | Seller performance and delivery-related patterns |
-| `08_review_analysis.sql` | Review scores and their relationship with delivery performance |
-| `09_product_review_analysis.sql` | Category-level customer satisfaction and review patterns |
-
-## Dataset
-
-This project uses the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle: anonymised transactions from a Brazilian online marketplace, covering 2016–2018.
-
-| Table | Description |
-|---|---|
-| Customers | Customer identifiers and location details |
-| Orders | Order status and purchase/delivery timestamps |
-| Order Items | Products purchased, sellers, item prices, and freight values |
-| Products | Product attributes and categories |
-| Sellers | Seller identifiers and location details |
-| Payments | Payment methods, installments, and values |
-| Reviews | Review scores and written feedback |
-| Geolocation | ZIP-code-level coordinates |
-| Category Translation | Portuguese-to-English category mapping |
-
-The original raw files are not included. The nine prepared CSV files used to load the database are in `data/processed/`.
-
-**Licence and attribution:** The original dataset was released by Olist under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The files in `data/processed/` are my cleaned and transformed versions of that data (audited, cleaned, and prepared for database loading) and are shared under the same licence. They may be used for non-commercial purposes only, with attribution to Olist and indication of changes.
+1. **Data Acquisition:** Obtain the raw Brazilian e-commerce dataset.
+2. **Data Auditing:** Inspect data dimensions, data types, missing values, duplicates, and relationships.
+3. **Data Cleaning:** Prepare and validate the datasets for analysis.
+4. **Database Integration:** Load the cleaned datasets into PostgreSQL.
+5. **SQL Analysis:** Perform business-focused analysis across sales, customers, products, delivery, geography, sellers, and reviews.
+6. **Data Visualization:** Develop interactive Power BI dashboards to communicate findings.
+7. **Business Interpretation:** Translate analytical results into meaningful observations and recommendations.
 
 ## Repository Structure
 
-```text
+```
 brazilian-marketplace-intelligence/
 │
 ├── dashboard/
@@ -149,11 +70,11 @@ brazilian-marketplace-intelligence/
 │       └── delivery_customer_experience.png
 │
 ├── data/
-│   ├── raw/                      # original Olist files (not tracked)
-│   └── processed/                # nine prepared CSVs used for loading
+│   ├── raw/
+│   └── processed/
 │
 ├── notebooks/
-│   └── 01_dataset_audit.ipynb    # audit and preparation workflow
+│   └── 01_dataset_audit.ipynb
 │
 ├── sql/
 │   ├── 01_create_tables.sql
@@ -168,8 +89,8 @@ brazilian-marketplace-intelligence/
 │
 ├── src/
 │   ├── __init__.py
-│   ├── db_connection.py          # PostgreSQL connection (Psycopg)
-│   └── load_data.py              # loads prepared CSVs into PostgreSQL
+│   ├── db_connection.py
+│   └── load_data.py
 │
 ├── .env.example
 ├── .gitignore
@@ -177,50 +98,197 @@ brazilian-marketplace-intelligence/
 └── README.md
 ```
 
-## Reproducing the Project
+### Directory Description
 
-**Prerequisites:** Python 3, PostgreSQL, Git, and Power BI Desktop (only to open the dashboard).
+- `dashboard/`: Contains the Power BI dashboard and its screenshots.
+- `data/raw/`: Stores the original dataset files.
+- `data/processed/`: Stores cleaned datasets and analytical outputs.
+- `notebooks/`: Contains the Jupyter notebook for dataset auditing and exploration.
+- `sql/`: Contains the database schema script and the analytical SQL queries.
+- `src/`: Contains Python scripts for database connectivity and data loading.
+- `.env.example`: Provides a template for database configuration.
+- `requirements.txt`: Lists the Python dependencies required by the project.
 
-### 1. Clone the repository
+## Dataset
 
-```bash
+This project uses the **Brazilian E-Commerce Public Dataset by Olist**, available on Kaggle.
+
+**Dataset source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+
+The dataset contains anonymized commercial transactions from a Brazilian online marketplace, covering orders, customers, sellers, products, payments, reviews, and geographic information.
+
+### Dataset Tables
+
+The project works with the following nine datasets:
+
+| Dataset              | Description                                      |
+|----------------------|--------------------------------------------------|
+| Customers            | Customer identifiers and location details        |
+| Orders               | Order status and purchase/delivery timestamps    |
+| Order Items          | Products purchased, sellers, prices, and freight |
+| Products             | Product attributes and categories                |
+| Sellers              | Seller identifiers and location details          |
+| Payments             | Payment methods, installments, and values        |
+| Reviews              | Customer review scores and written feedback      |
+| Geolocation          | ZIP-code-level geographic coordinates            |
+| Category Translation | Portuguese-to-English product category mapping   |
+
+### Data Preparation
+
+The raw datasets were audited and cleaned using Python and Pandas before being loaded into PostgreSQL.
+
+Data preparation included:
+
+- Inspecting data types and dataset dimensions.
+- Checking missing values and duplicate records.
+- Validating primary and foreign key relationships.
+- Examining timestamp consistency.
+- Identifying invalid timestamp sequences.
+- Preparing cleaned datasets for relational database analysis.
+
+The original dataset is not included in this repository because of its size. Refer to the dataset source above to download it.
+
+## SQL Analysis
+
+PostgreSQL was used to perform structured business analysis across multiple dimensions of the marketplace. The `sql/` folder contains **nine scripts: one schema script and eight analysis scripts**.
+
+| Script                           | Purpose                                                                                         |
+|----------------------------------|-------------------------------------------------------------------------------------------------|
+| `01_create_tables.sql`           | Schema: creates the relational database tables and defines their structure.                     |
+| `02_sales_analysis.sql`          | Examines revenue, average order value, freight, monthly sales, and growth trends.               |
+| `03_customer_analysis.sql`       | Analyzes customer purchasing frequency, repeat purchases, and customer activity.                |
+| `04_product_analysis.sql`        | Evaluates category performance, revenue contribution, pricing, and product trends.              |
+| `05_delivery_analysis.sql`       | Investigates delivery times, late deliveries, delay severity, and operational performance.      |
+| `06_geographic_analysis.sql`     | Explores geographic coverage, regional performance, and estimated seller-to-customer distances. |
+| `07_seller_analysis.sql`         | Examines seller performance and delivery-related patterns.                                      |
+| `08_review_analysis.sql`         | Analyzes customer review scores and their relationship with delivery performance.               |
+| `09_product_review_analysis.sql` | Investigates product-category satisfaction and review patterns.                                 |
+
+The analysis uses SQL aggregations, joins, common table expressions (CTEs), window functions, date calculations, and conditional logic to derive business insights.
+
+## Power BI Dashboard
+
+The interactive Power BI dashboard presents key marketplace findings across four analytical sections. The dashboard file is available in the `dashboard/` folder and can be opened with Power BI Desktop.
+
+### 1. Executive Overview
+
+Provides a high-level view of marketplace performance through key metrics, including revenue, orders, average order value, freight, and monthly sales trends.
+
+[![Executive Overview](https://github.com/SomanMasood/brazilian-marketplace-intelligence/raw/main/dashboard/screenshots/executive_overview.png)](https://github.com/SomanMasood/brazilian-marketplace-intelligence/blob/main/dashboard/screenshots/executive_overview.png)
+
+### 2. Sales & Customer Analytics
+
+Explores sales patterns, customer purchasing behaviour, order frequency, and repeat-customer activity.
+
+[![Sales & Customer Analytics](https://github.com/SomanMasood/brazilian-marketplace-intelligence/raw/main/dashboard/screenshots/sales_customer_analytics.png)](https://github.com/SomanMasood/brazilian-marketplace-intelligence/blob/main/dashboard/screenshots/sales_customer_analytics.png)
+
+### 3. Product & Category Performance
+
+Examines product category revenue, sales contribution, pricing, freight-to-revenue ratios, and category-level performance.
+
+[![Product & Category Performance](https://github.com/SomanMasood/brazilian-marketplace-intelligence/raw/main/dashboard/screenshots/product_category_performance.png)](https://github.com/SomanMasood/brazilian-marketplace-intelligence/blob/main/dashboard/screenshots/product_category_performance.png)
+
+### 4. Delivery & Customer Experience
+
+Evaluates delivery performance, late-delivery patterns, regional differences, and the relationship between delivery delays and customer review scores.
+
+[![Delivery & Customer Experience](https://github.com/SomanMasood/brazilian-marketplace-intelligence/raw/main/dashboard/screenshots/delivery_customer_experience.png)](https://github.com/SomanMasood/brazilian-marketplace-intelligence/blob/main/dashboard/screenshots/delivery_customer_experience.png)
+
+## Key Business Findings
+
+The analysis revealed several insights into marketplace performance, customer behaviour, and delivery operations.
+
+### Sales Performance
+
+- Total item-price revenue reached approximately **R$13.59 million** across 112,650 order items.
+- Average order value (AOV) was approximately **R$137.75**.
+- Freight charges totalled approximately **R$2.25 million**, representing a significant additional component of customer order costs.
+
+### Customer Behaviour
+
+- Only **3.05% of customers** with item-linked orders made repeat purchases.
+- The marketplace showed a strong concentration of one-time customers, highlighting an opportunity to improve customer retention.
+
+### Product & Category Performance
+
+- The top five product categories accounted for approximately **39.74% of category revenue**, indicating a concentration of sales among leading categories.
+
+### Delivery Performance
+
+- Approximately **8.11% of delivered orders** were classified as late.
+- The Northeast region recorded a late-delivery rate of **14.33%**, compared with **7.05%** in the South.
+
+### Delivery & Customer Satisfaction
+
+- Orders delivered on time or early received an average review score of **4.29**.
+- Late orders received an average review score of **2.57**.
+- The difference highlights a strong association between delivery delays and lower customer satisfaction.
+
+## Business Recommendations
+
+These recommendations follow from the findings above. They are hypotheses to test, since the data is observational and cannot prove cause and effect.
+
+1. **Prioritize delivery performance in high-delay regions.** The Northeast late-delivery rate (14.33%) is roughly double the South's (7.05%). Review seller-to-customer distances and seller performance in the Northeast (see `06_geographic_analysis.sql` and `07_seller_analysis.sql`) to find where delays originate, and set regional delivery targets.
+2. **Track late deliveries as a core KPI linked to customer satisfaction.** Late orders averaged a 2.57 review score versus 4.29 for on-time or early orders. Monitoring the late-delivery rate alongside review scores, and communicating proactively about delayed orders, may limit the satisfaction impact.
+3. **Test retention initiatives for first-time buyers.** With only 3.05% of customers making repeat purchases, small experiments (such as post-purchase follow-ups or offers on a second order) could show whether repeat behaviour can be improved. A useful first step is to compare repeat rates by category and region.
+4. **Monitor revenue concentration.** The top five categories contribute about 39.74% of category revenue, so changes in demand or supply in those categories would have an outsized effect on total revenue.
+
+## Setup & Installation
+
+Follow these steps to set up the project locally.
+
+### 1. Clone the Repository
+
+```
 git clone https://github.com/SomanMasood/brazilian-marketplace-intelligence.git
 cd brazilian-marketplace-intelligence
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a Virtual Environment
+
+```
+python -m venv .venv
+```
+
+Activate the environment:
 
 **Windows (PowerShell):**
 
-```powershell
-python -m venv .venv
+```
 .\.venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS:**
 
-```bash
-python -m venv .venv
+```
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
-### 4. Create the PostgreSQL database
+### 4. Prepare the Dataset
 
-```sql
-CREATE DATABASE marketplace_intel;
+The nine cleaned CSV files required for database loading are included in `data/processed/`.
+
+If you want to reproduce the data-cleaning process, download the original [Olist dataset from Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), place the files in `data/raw/`, and run `notebooks/01_dataset_audit.ipynb`.
+
+The notebook contains the data auditing and preparation workflow.
+
+### 5. Configure the Database
+
+Create a PostgreSQL database named:
+
+```
+marketplace_intel
 ```
 
-### 5. Configure database credentials
+Copy `.env.example` to `.env` and update the database credentials:
 
-Copy `.env.example` to `.env` in the project root and update it for your local PostgreSQL setup:
-
-```env
+```
 DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_NAME=marketplace_intel
@@ -228,62 +296,54 @@ DB_USER=postgres
 DB_PASSWORD=your_local_password
 ```
 
-Never commit your `.env` file or share your credentials.
+### 6. Create Database Tables
 
-### 6. Create the tables
+Execute the database schema script:
 
-```bash
-psql -h 127.0.0.1 -U postgres -d marketplace_intel -f sql/01_create_tables.sql
+```
+sql/01_create_tables.sql
 ```
 
-You can also run `sql/01_create_tables.sql` from any PostgreSQL client.
+This creates the tables required to store the cleaned datasets.
 
-### 7. Load the prepared data
+### 7. Load the Data
 
-From the project root:
+From the project root, execute:
 
-```bash
+```
 python -m src.load_data
 ```
 
-Run this once on empty tables. To reload, clear the tables first so rows aren't duplicated.
+This loads the processed CSV files into their corresponding PostgreSQL tables.
 
-### 8. Run the SQL analysis
+### 8. Run the Analysis
 
-Run scripts `02` to `09` in `sql/` using `psql` or any PostgreSQL client.
+Execute the SQL scripts `02` to `09` in the `sql/` directory using PostgreSQL or a database client.
 
-### 9. Open the dashboard
+Open the Power BI file in the `dashboard/` directory to explore the interactive dashboard.
 
-Open `dashboard/Brazilian_Marketplace_Intelligence.pbix` in Power BI Desktop.
+**Note:** The original raw datasets and additional analytical exports are excluded from version control. The nine cleaned core datasets are included in the repository to allow direct database loading. Database credentials must be configured locally using `.env`.
 
-### Reproducing the data preparation (optional)
+## Limitations & Future Improvements
 
-Download the original files from Kaggle, place them in `data/raw/`, and run `notebooks/01_dataset_audit.ipynb`.
+### Limitations
 
-## Limitations
+- **Historical Dataset:** The analysis is based on Olist marketplace data from 2016–2018 and may not reflect current e-commerce behaviour.
+- **Incomplete Final Month:** September 2018 contains incomplete data and should not be interpreted as a full-month decline in marketplace activity.
+- **Revenue vs. Profitability:** Item-price revenue does not account for all operating costs, so it should not be interpreted as net profit.
+- **Delivery Distance Estimates:** Geographic distances are estimated using ZIP-code-level coordinates and straight-line calculations, rather than actual road distances.
+- **Review Analysis:** The relationship between delivery performance and customer ratings is observational and does not establish causation.
+- **Review Text Classification:** Any keyword-based classification of review comments is approximate and may not fully capture customer sentiment or context.
 
-- **Historical data:** the dataset covers 2016–2018 and may not reflect current e-commerce behaviour.
-- **Incomplete final month:** September 2018 is incomplete, so its lower figures are not a real decline in activity.
-- **Revenue is not profit:** item-price revenue excludes operating costs and is not net revenue.
-- **Freight interpretation:** freight value is the amount recorded on order items. It is not the marketplace's actual shipping cost or profit impact.
-- **Estimated distances:** seller-to-customer distances use ZIP-code coordinates and straight-line calculations, not road distances.
-- **Association, not causation:** the link between late delivery and lower review scores is observational. Product quality and customer expectations may also affect reviews.
-- **Repeat purchasing:** the 3.05% share is measured among customers with item-linked orders over a limited observation window, so it says little about long-term retention.
+### Future Improvements
 
-## Future Improvements
-
-- **Predictive analytics:** models for delivery delays and repeat-purchase likelihood.
-- **Customer segmentation:** groups based on buying behaviour and order activity.
-- **Review analysis:** NLP on review text for sentiment and topic analysis.
-- **Demand forecasting:** time-series models for sales and order demand.
-- **Dashboard deployment:** a published dashboard link, so findings can be explored without Power BI Desktop.
+- Develop predictive models for delivery delays and customer retention.
+- Apply NLP techniques for more advanced customer review and sentiment analysis.
+- Build customer segmentation models to identify distinct purchasing behaviours.
+- Explore time-series forecasting for sales and order demand.
+- Extend the dashboard with additional operational and customer-level performance metrics.
 
 ## Author
 
-**Soman Masood**: Data Analytics · SQL · Python · Power BI
-
-[LinkedIn](https://www.linkedin.com/in/soman-masood-11634130b/) · [GitHub](https://github.com/SomanMasood)
-
-## Acknowledgements
-
-Data: [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) via Kaggle, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+**Soman Masood**
+[LinkedIn](https://www.linkedin.com/in/soman-masood-11634130b/) | [GitHub](https://github.com/SomanMasood) | ms.somanmasood@gmail.com
